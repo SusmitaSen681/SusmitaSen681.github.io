@@ -1,174 +1,104 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="loading">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Susmita Sen, Agentic AI Educator</title>
-<meta name="description" content="Susmita Sen teaches AI agents and system design in Hinglish. Ask this page a question and watch it work like an agent.">
-<meta name="theme-color" content="#D9A0FF">
+<meta name="description" content="Susmita Sen teaches AI agents and system design in Hinglish. Fly through her world with a small robot.">
+<meta name="theme-color" content="#1b0638">
 <link rel="canonical" href="https://susmitasen681.github.io/">
 <meta property="og:title" content="Susmita Sen, Agentic AI Educator">
-<meta property="og:description" content="AI agents and system design, in Hinglish. Ask the page something.">
+<meta property="og:description" content="AI agents and system design, in Hinglish. Fly through with her robot.">
 <meta property="og:image" content="https://susmitasen681.github.io/og.jpg">
 <meta property="og:url" content="https://susmitasen681.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <link rel="preload" href="anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="preload" href="bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
-<a class="skip" href="#lesson">Skip to the lesson</a>
-
-<header class="hero" id="top">
-  <nav class="nav" aria-label="Main">
-    <a href="#lesson">Lesson</a>
-    <a href="#work">Work</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
-  <h1 class="name"><span>Susmita</span> <span>Sen</span></h1>
-
-  <div class="stage" id="stage">
-    <div class="disc"></div>
-    <svg class="ring back" viewBox="-500 -500 1000 1000" aria-hidden="true"><path d="M455 -80A462 118 -10 0 0 -455 80"/></svg>
-    <div class="photo"><img src="susmita.webp" width="1080" height="1080" alt="Susmita Sen smiling and showing a peace sign" fetchpriority="high"></div>
-    <svg class="ring front" viewBox="-500 -500 1000 1000" aria-hidden="true"><path d="M-455 80A462 118 -10 0 0 455 -80"/></svg>
-    <span class="node" data-step="think">Think</span>
-    <span class="node" data-step="act">Act</span>
-    <span class="node" data-step="observe">Observe</span>
-  </div>
-
-  <div class="intro">
-    <p class="lead">I teach AI agents in Hinglish.</p>
-    <p>And system design too, with the hard parts left in. 172K people follow along on Instagram, my books have sold 3,500+ copies, and Ribhu and I have mentored 1,000+ students.</p>
-  </div>
-
-  <section class="ask" aria-labelledby="ask-title">
-    <h2 id="ask-title">Ask this page something</h2>
-    <form id="ask-form" autocomplete="off">
-      <label class="vh" for="q">Your question</label>
-      <input id="q" name="q" type="text" maxlength="120" placeholder="What have you built?">
-      <button type="submit">Ask</button>
-    </form>
-    <div class="chips" id="chips">
-      <button type="button">Can you teach at my college?</button>
-      <button type="button">What is an AI agent?</button>
-    </div>
-    <ol class="trace" id="trace" aria-live="polite"></ol>
-  </section>
-</header>
+<div id="loader" role="status">Waking the robot</div>
+<canvas id="world" aria-hidden="true"></canvas>
+<nav class="nav" aria-label="Main">
+  <a href="#top" data-n="0">Susmita</a>
+  <a href="#lesson" data-n="1">Lesson</a>
+  <a href="#zerotoplaced" data-n="2-6">Work</a>
+  <a href="#contact" data-n="7">Contact</a>
+</nav>
+<p id="toast" role="status"></p>
 
 <main>
-  <aside class="live" id="live" data-until="2027-01-03T15:00:00+05:30">
-    <p><strong>Next live class:</strong> build a Zomato-style AI support agent in Python. Sunday 3 January, 1 pm IST, on Zoom.</p>
-    <a href="https://www.zerotoplaced.com/learn-with-us">Book a seat</a>
-  </aside>
+<section class="stop hero" id="top"><div class="pin"><div class="panel wide">
+  <div class="intro">
+    <h1><span class="vh">Susmita Sen. </span>I teach AI agents in Hinglish.</h1>
+    <p>172K people on Instagram, 3,500+ books sold, 1,000+ students mentored with Ribhu.</p>
+    <p class="live" id="live" data-until="2027-01-03T15:00:00+05:30">Next live class, Sunday 3 January: <a href="https://www.zerotoplaced.com/learn-with-us">build an AI support agent in Python</a></p>
+  </div>
+  <div class="ask">
+    <h2>Ask the robot</h2>
+    <form id="ask-form" autocomplete="off">
+      <label class="vh" for="q">Your question</label>
+      <input id="q" type="text" maxlength="120" placeholder="What has she built?">
+      <button type="submit">Ask</button>
+    </form>
+    <div class="chips" id="chips"><button type="button">Can she teach at my college?</button><button type="button">What is an AI agent?</button></div>
+    <ol class="trace" id="trace" aria-live="polite"></ol>
+  </div>
+</div></div></section>
 
-  <section class="lesson" id="lesson" aria-labelledby="lesson-title">
-    <div class="lesson-text">
-      <h2 id="lesson-title">Break this agent</h2>
-      <p>A customer wants to know where their order is. Switch something off, run the agent again, and see what goes wrong.</p>
-      <fieldset class="switches">
-        <legend class="vh">Parts of the agent</legend>
-        <label><input type="checkbox" id="s-tool" checked><span class="sw"></span><span><b>Tool</b>It can look up the order.</span></label>
-        <label><input type="checkbox" id="s-mem" checked><span class="sw"></span><span><b>Memory</b>It remembers what the tool said.</span></label>
-        <label><input type="checkbox" id="s-lim" checked><span class="sw"></span><span><b>Step limit</b>It gives up after 5 tries.</span></label>
-      </fieldset>
-      <button class="run" id="run" type="button">Run the agent</button>
-    </div>
-    <div class="phone">
-      <ol class="chat" id="chat" aria-live="polite"></ol>
-      <p class="verdict" id="verdict"></p>
-    </div>
-  </section>
+<section class="stop" id="lesson"><div class="pin"><div class="panel left">
+  <h2>Break my robot</h2>
+  <p>A customer asks where their order is. Switch something off, run it, and watch the robot go wrong.</p>
+  <fieldset class="switches"><legend class="vh">Parts of the agent</legend>
+    <label><input type="checkbox" id="s-tool" checked><span class="sw"></span>Tool</label>
+    <label><input type="checkbox" id="s-mem" checked><span class="sw"></span>Memory</label>
+    <label><input type="checkbox" id="s-lim" checked><span class="sw"></span>Step limit</label>
+  </fieldset>
+  <button class="go" id="run" type="button">Run the agent</button>
+  <ol class="chat" id="chat" aria-live="polite"></ol>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+</div></div></section>
 
-  <section class="work" id="work" aria-labelledby="work-title">
-    <h2 id="work-title">Things I’ve made</h2>
+<section class="stop" id="zerotoplaced"><div class="pin"><div class="panel right">
+  <h2>ZeroToPlaced</h2>
+  <p>An interview is a chakravyuh: easy to enter, hard to get out of. This trains you for every ring, with DSA, system design, mock interviews and job simulations.</p>
+  <p>I run it with Ribhu, as CEO and CTO.</p>
+  <a class="go" href="https://www.zerotoplaced.com">Visit ZeroToPlaced</a>
+</div></div></section>
 
-    <details class="band gold" name="work" open>
-      <summary><span class="t">ZeroToPlaced</span><span class="s">Placement prep, from zero to offer</span></summary>
-      <div class="in">
-        <div class="txt">
-          <p>Interviews feel like a chakravyuh: easy to enter, hard to get out of. ZeroToPlaced trains you for every round, with DSA, system design, mock interviews and job simulations in one place.</p>
-          <p>I run it with Ribhu, as CEO and CTO.</p>
-          <a class="go" href="https://www.zerotoplaced.com">Visit ZeroToPlaced</a>
-        </div>
-        <svg class="maze" viewBox="-160 -160 320 320" aria-hidden="true">
-          <circle r="148" pathLength="100" stroke-dasharray="56 8 30 6"/><circle r="120" pathLength="100" stroke-dasharray="40 9 42 9"/><circle r="92" pathLength="100" stroke-dasharray="58 11 20 11"/><circle r="64" pathLength="100" stroke-dasharray="36 15 34 15"/>
-          <g class="core"><circle r="38"/><text y="8" text-anchor="middle">Offer</text></g>
-        </svg>
-      </div>
-    </details>
+<section class="stop" id="tinydidi"><div class="pin"><div class="panel left">
+  <h2>Tiny Didi</h2>
+  <p>I take one scary AI word, find an everyday story for it, and explain it in Hinglish. One idea per reel.</p>
+  <a class="go" href="https://www.instagram.com/susmita_tinydidi">Watch Tiny Didi</a>
+</div></div></section>
 
-    <details class="band pink" name="work">
-      <summary><span class="t">Tiny Didi</span><span class="s">One hard AI idea per reel</span></summary>
-      <div class="in">
-        <div class="txt">
-          <p>Tokens, RAG, MCP, context windows. I take one scary word, find an everyday story for it, and explain it in Hinglish on Instagram.</p>
-          <a class="go" href="https://www.instagram.com/susmita_tinydidi">Watch Tiny Didi</a>
-        </div>
-        <p class="spin" aria-hidden="true"><span class="w"><i>Token</i><i>RAG</i><i>MCP</i><i>Token</i></span><span>kya hota hai?</span></p>
-      </div>
-    </details>
+<section class="stop" id="books"><div class="pin"><div class="panel right">
+  <h2>Books</h2>
+  <p>Day-by-day plans for students who don’t have a senior to ask. I was that student once. 3,500+ copies sold, and Ribhu and I now have four out.</p>
+  <a class="go" href="https://www.zerotoplaced.com/books">See the books</a>
+</div></div></section>
 
-    <details class="band white" name="work">
-      <summary><span class="t">Books</span><span class="s">3,500+ copies sold</span></summary>
-      <div class="in">
-        <div class="txt">
-          <p>Day-by-day plans for students who don’t have a senior to ask. I was that student once. Ribhu and I now have four books out.</p>
-          <a class="go" href="https://www.zerotoplaced.com/books">See the books</a>
-        </div>
-        <ul class="shelf"><li>0 to 40 LPA Guide</li><li>AI/ML Launchpad</li><li>ATS Resume Guide</li><li>Zero to FDE</li></ul>
-      </div>
-    </details>
+<section class="stop" id="instagram"><div class="pin"><div class="panel left">
+  <h2>Ribhu Susmita</h2>
+  <p>Career and AI advice for computer science students, from the two of us. Every ball here is 100 people who follow along. Go on, push them.</p>
+  <a class="go" href="https://www.instagram.com/ribhu_susmita">Follow @ribhu_susmita</a>
+</div></div></section>
 
-    <details class="band lilac" name="work">
-      <summary><span class="t">Ribhu Susmita</span><span class="s">172K on Instagram</span></summary>
-      <div class="in">
-        <div class="txt">
-          <p>Career and AI advice for computer science students, from the two of us.</p>
-          <a class="go" href="https://www.instagram.com/ribhu_susmita">Follow @ribhu_susmita</a>
-        </div>
-        <p class="big" aria-hidden="true">172K</p>
-      </div>
-    </details>
+<section class="stop" id="apps"><div class="pin"><div class="panel right">
+  <h2>Flutter apps</h2>
+  <p>I build Flutter apps for a living. This one asks a question and won’t take No for an answer. <span id="val-say" aria-live="polite">Try pressing it.</span></p>
+  <p class="links"><a href="https://github.com/SusmitaSen681/valentine_gift_susmita">Its code</a> <a href="https://github.com/SusmitaSen681/Password-Generator-Manager">Password manager</a> <a href="https://github.com/SusmitaSen681/NoteKeeper">NoteKeeper</a> <a href="https://github.com/SusmitaSen681/Weather-App">Weather</a> <a href="https://github.com/SusmitaSen681/Tictactoe-Love-Version">Tic-tac-toe</a></p>
+  <a class="go" href="https://github.com/SusmitaSen681">See my GitHub</a>
+</div></div></section>
 
-    <details class="band plum" name="work">
-      <summary><span class="t">Flutter apps</span><span class="s">Where I learned to ship</span></summary>
-      <div class="in">
-        <div class="txt">
-          <p>I build Flutter apps for a living. These small ones are the ones I learned on, with the code open:</p>
-          <ul class="repos">
-            <li><a href="https://github.com/SusmitaSen681/valentine_gift_susmita">The runaway No button</a></li>
-            <li><a href="https://github.com/SusmitaSen681/Password-Generator-Manager">Password manager</a></li>
-            <li><a href="https://github.com/SusmitaSen681/NoteKeeper">NoteKeeper</a></li>
-            <li><a href="https://github.com/SusmitaSen681/Weather-App">Weather app</a></li>
-            <li><a href="https://github.com/SusmitaSen681/Tictactoe-Love-Version">Tic-tac-toe, love version</a></li>
-            <li><a href="https://github.com/SusmitaSen681/Portfolio_Flutter">My old portfolio</a></li>
-          </ul>
-        </div>
-        <div class="val" id="val">
-          <p id="val-q">Will you be my Valentine?</p>
-          <button type="button" class="yes" id="yes">Yes</button>
-          <button type="button" class="no" id="no">No</button>
-        </div>
-      </div>
-    </details>
-  </section>
-
-  <section class="contact" id="contact" aria-labelledby="contact-title">
-    <h2 id="contact-title"><a href="mailto:sensusmita681@gmail.com">Write to me</a></h2>
-    <div>
-      <p>For college sessions, workshops and collaborations. Tell me who the students are and what they’re stuck on.</p>
-      <p><a href="mailto:sensusmita681@gmail.com">sensusmita681@gmail.com</a></p>
-      <ul>
-        <li><a href="https://www.linkedin.com/in/susmita-sen-0460301b3/">LinkedIn</a></li>
-        <li><a href="https://www.instagram.com/susmita_tinydidi">Instagram</a></li>
-        <li><a href="https://github.com/SusmitaSen681">GitHub</a></li>
-      </ul>
-    </div>
-  </section>
+<section class="stop last" id="contact"><div class="pin"><div class="panel left">
+  <h2>Write to me</h2>
+  <p>For college sessions, workshops and collaborations. Tell me who the students are and what they’re stuck on.</p>
+  <a class="go" href="mailto:sensusmita681@gmail.com">sensusmita681@gmail.com</a>
+  <p class="links"><a href="https://www.linkedin.com/in/susmita-sen-0460301b3/">LinkedIn</a> <a href="https://www.instagram.com/susmita_tinydidi">Instagram</a> <a href="https://github.com/SusmitaSen681">GitHub</a></p>
+</div></div></section>
 </main>
-<script src="script.js?v=3" defer></script>
+<script type="module" src="app.js?v=10"></script>
 </body>
 </html>
