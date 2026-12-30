@@ -9,7 +9,7 @@ let angle = 0.5, target = null;
 let mx = 0, my = 0, tx = 0, ty = 0;
 
 function place() {
-  const r = stage.clientWidth * 0.545, tilt = -10 * Math.PI / 180;
+  const r = stage.clientWidth * 0.46, tilt = -10 * Math.PI / 180;
   nodes.forEach((n, i) => {
     const a = angle + i * Math.PI * 2 / 3;
     const x = Math.cos(a) * r, y = Math.sin(a) * r * 0.255;
