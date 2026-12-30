@@ -4,7 +4,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wait = ms => new Promise(r => setTimeout(r, calm ? Math.min(ms, 60) : ms));
 const root = document.documentElement;
 const secs = $$('.stop'), panels = secs.map(s => s.querySelector('.panel'));
-let world = null;
+let world = null, here = 0, play = 0;
 
 /* scroll position -> which stop, 0 to 7 */
 let tops = [], vh = innerHeight;
@@ -17,7 +17,7 @@ function spot() {
 }
 function showPanels(u) {
   panels.forEach((p, i) => { const o = Math.min(1, Math.max(0, 1.55 - Math.abs(u - i) * 4.6)); p.style.opacity = o; p.style.visibility = o < 0.02 ? 'hidden' : 'visible'; p.style.transform = calm ? '' : `translate3d(0,${((i - u) * 90).toFixed(1)}px,0)`; });
-  const n = Math.round(u); $$('.nav a[data-n]').forEach(a => { const [x, y] = a.dataset.n.split('-').map(Number); a.classList.toggle('on', n >= x && n <= (y ?? x)); });
+  const n = Math.round(u); if (n !== here) { if (here === 1) { play++; world?.light(null); world?.speed(1); world?.home(); world?.mood('ok'); } here = n; } $$('.nav a[data-n]').forEach(a => { const [x, y] = a.dataset.n.split('-').map(Number); a.classList.toggle('on', n >= x && n <= (y ?? x)); });
 }
 
 async function start() {
@@ -108,7 +108,6 @@ const SAY = {
   gaveup: ['dizzy', 'It forgot every result and asked again, 5 times. The step limit saved you and called a human.'],
   endless: ['dead', 'No memory and no limit, so it never stops. I cut it off at 12 calls. In real life you pay for each one.']
 };
-let play = 0;
 async function runLesson() {
   const me = ++play, o = { tool: $('#s-tool').checked, memory: $('#s-mem').checked, limit: $('#s-lim').checked }, { log, end } = runAgent(o);
   chat.replaceChildren(); $('#verdict').textContent = ''; chat.className = 'chat ' + end; world?.mood('ok');
